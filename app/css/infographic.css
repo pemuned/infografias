@@ -118,7 +118,7 @@
   display: grid;
   grid-template-columns: 34% 1fr;
   align-items: center;
-  gap: 2%;
+  gap: 0%;
   padding: 0 5% 2%;
   z-index: 2;
 }
@@ -141,13 +141,13 @@
 
 .slogan span {
   display: block;
-  font-size: clamp(.9rem, 2.7cqw, 1.5rem);
+  font-size: clamp(.9rem, 2.7cqw, 1.2rem);
   font-weight: 600;
 }
 
 .slogan b {
   display: block;
-  font-size: clamp(1.25rem, 5cqw, 2.3rem);
+  font-size: clamp(1.25rem, 5cqw, 2rem);
   line-height: 1.5;
 }
 
@@ -155,7 +155,7 @@
   display: block;
   font-style: normal;
   color: #fff;
-  font-size: clamp(1.25rem, 5cqw, 2.8rem);
+  font-size: clamp(1.25rem, 5cqw, 2.5rem);
 }
 
 .note {
