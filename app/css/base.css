@@ -5,6 +5,7 @@
   font-style: normal;
   font-display: swap;
 }
+
 @font-face {
   font-family: "Futura";
   src: url("../fonts/FuturaLT-Bold.ttf") format("truetype");
@@ -22,14 +23,27 @@
   --text: #1b1b1b;
   --text-light: #fff;
   --focus-color: #fdc43f;
+  --transition-speed: 0.2s;
   --font-main: "Futura", "Century Gothic", "Segoe UI", "Noto Sans", Arial, sans-serif;
 }
 
-*, *::before, *::after { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 
-button, input, select, textarea { font-family: inherit; }
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
 
 body {
   margin: 0;
@@ -40,7 +54,11 @@ body {
   background: var(--ultra-dark-blue);
 }
 
-img, svg { max-width: 100%; height: auto; }
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
 
 :focus-visible {
   outline: 3px solid var(--focus-color);
@@ -49,8 +67,10 @@ img, svg { max-width: 100%; height: auto; }
 
 .visually-hidden {
   position: absolute !important;
-  width: 1px; height: 1px;
-  margin: -1px; padding: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
@@ -59,7 +79,8 @@ img, svg { max-width: 100%; height: auto; }
 
 .skip-link {
   position: absolute;
-  left: 0.5rem; top: -4rem;
+  left: 0.5rem;
+  top: -4rem;
   z-index: 100;
   padding: 0.75rem 1rem;
   background: var(--yellow);
@@ -67,7 +88,10 @@ img, svg { max-width: 100%; height: auto; }
   font-weight: 700;
   border-radius: 0.25rem;
 }
-.skip-link:focus { top: 0.5rem; }
+
+.skip-link:focus {
+  top: 0.5rem;
+}
 
 .btn {
   display: inline-flex;
@@ -83,14 +107,221 @@ img, svg { max-width: 100%; height: auto; }
   border-radius: 999px;
   text-decoration: none;
 }
-.btn:hover { background: #fff; border-color: #fff; }
-.btn--secondary { color: #fff; background: transparent; border-color: #fff; }
-.btn--secondary:hover { color: var(--dark-blue); background: #fff; }
+
+.btn:hover {
+  background: #fff;
+  border-color: #fff;
+}
+
+.btn--secondary {
+  color: #fff;
+  background: transparent;
+  border-color: #fff;
+}
+
+.btn--secondary:hover {
+  color: var(--dark-blue);
+  background: #fff;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
 @media print {
-  .no-print { display: none !important; }
+  .no-print {
+    display: none !important;
+  }
+}
+
+
+/* ============================================================
+   ACCESSIBILITY TOOLBAR
+   ============================================================ */
+.a11y-toolbar {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 1400;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.a11y-options {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(4, 14, 22, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.a11y-options[hidden] {
+  display: none;
+}
+
+.a11y-toggle {
+  width: 56px;
+  height: 56px;
+  padding: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(4, 14, 22, 0.9);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: transform var(--transition-speed) ease, background var(--transition-speed) ease;
+}
+
+.a11y-toggle:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.a11y-toolbar.is-open .a11y-toggle {
+  background: rgba(173, 190, 181, 0.28);
+}
+
+.a11y-toggle-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.a11y-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  font-family: var(--font-main);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.a11y-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.a11y-btn[aria-pressed='true'] {
+  background: rgba(173, 190, 181, 0.28);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.a11y-btn:focus-visible,
+.a11y-toggle:focus-visible {
+  outline: 3px solid #f8ff9a;
+  outline-offset: 2px;
+}
+
+.a11y-label {
+  font-size: 0.84rem;
+}
+
+.a11y-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: block;
+}
+
+/* ============================================================
+   ACCESSIBILITY MODES
+   ============================================================ */
+body.a11y-high-contrast {
+  color: #fff;
+  background: #000;
+}
+
+body.a11y-high-contrast .a11y-options,
+body.a11y-high-contrast .a11y-toggle {
+  background: #000 !important;
+  border-color: #fff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.a11y-high-contrast .btn,
+body.a11y-high-contrast .btn--secondary {
+  color: #fff;
+  background: #000;
+  border-color: #fff;
+}
+
+body.a11y-high-contrast .btn:hover,
+body.a11y-high-contrast .btn--secondary:hover {
+  color: #000;
+  background: #fff;
+}
+
+/* Infographics */
+body.a11y-high-contrast .actions {
+  background: #000;
+}
+
+body.a11y-high-contrast .infographic {
+  background: #000;
+}
+
+body.a11y-high-contrast .deco {
+  display: none;
+}
+
+body.a11y-high-contrast .intro,
+body.a11y-high-contrast .slogan,
+body.a11y-high-contrast .note {
+  font-weight: 700;
+}
+
+body.a11y-high-contrast .paper {
+  color: #000;
+  background: #fff;
+}
+
+body.a11y-high-contrast .rights-item {
+  font-weight: 700;
+}
+
+body.a11y-high-contrast .rights-item + .rights-item {
+  border-color: #000;
+}
+
+/* Cover */
+body.a11y-high-contrast .card {
+  color: #fff;
+  background: #000;
+  border: 2px solid #fff;
+}
+
+body.a11y-high-contrast .card .btn,
+body.a11y-high-contrast .card .links a,
+body.a11y-high-contrast .card .soon {
+  color: #fff;
+  border-color: #fff;
+  background: #000;
+}
+
+body.a11y-high-contrast .card .btn:hover,
+body.a11y-high-contrast .card .links a:hover {
+  color: #000;
+  background: #fff;
 }
