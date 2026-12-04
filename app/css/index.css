@@ -15,7 +15,7 @@
 }
 .card-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
   gap: 1.5rem;
   list-style: none;
   margin: 0;
@@ -34,7 +34,8 @@
 .card img {
   width: 100%;
   height: auto;
-  aspect-ratio: 264 / 350;
+  aspect-ratio: 500 / 324;
+  object-fit: cover;
 }
 .card > div {
   display: flex;

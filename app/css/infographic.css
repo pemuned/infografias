@@ -112,6 +112,11 @@
   background: url("../img/general/papel_borde_abajo.png") center / 100% 100% no-repeat;
 }
 
+/* Animated character over a torn paper */
+.hero__figure { position: absolute; z-index: 2; }
+.figure__paper { display: block; width: 100%; }
+.figure__character { position: absolute; }
+
 /* Closing */
 .closing {
   position: relative;

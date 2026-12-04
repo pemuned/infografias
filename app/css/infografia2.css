@@ -21,12 +21,8 @@
 }
 .intro strong { color: var(--yellow); font-weight: 700; display: block; }
 
-.hero__character {
-  position: absolute;
-  top: 19%; left: 51%;
-  width: 50%;
-  z-index: 2;
-}
+.hero__figure { top: 33%; left: 53%; width: 48%; }
+.figure__character { top: -17%; left: -4%; width: 104%; }
 
 .paper { padding-top: 5%; padding-bottom: 7%; }
 
@@ -120,11 +116,13 @@
 /* Narrow screens: stack the hero and the steps */
 @media (max-width: 560px) {
   .hero { aspect-ratio: auto; display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 1.25rem 1rem 0; }
-  .hero .title, .intro, .hero .logo, .hero__character { position: static; }
+  .hero .title, .intro, .hero .logo, .hero__figure { position: static; }
   .hero .title { width: 100%; }
   .hero .logo { width: 22%; order: -1; align-self: flex-end; margin-right: 1rem; }
   .intro { width: auto; text-align: center; }
-  .hero__character { width: 80%; margin-bottom: -4rem; }
+  .hero__figure { width: 80%; margin-bottom: -4rem; }
+  .hero__figure { display: grid; justify-items: center; align-items: center; }
+  .figure__paper, .figure__character { grid-area: 1 / 1; position: static; width: 100%; }
   .paper { padding-top: 6rem; padding-bottom: 22%; }
   .steps { grid-template-columns: 1fr; grid-template-rows: none; gap: 2rem; }
   .step, .step:nth-child(n) { grid-row: auto; grid-template-rows: none; margin-top: 0; row-gap: 1rem; padding: 0 6%; }
