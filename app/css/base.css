@@ -16,6 +16,7 @@
 :root {
   --blue: #0d3996;
   --dark-blue: #0a2c75;
+  --ultra-dark-blue: #021235;
   --yellow: #fdc43f;
   --paper: #f4f4f2;
   --text: #1b1b1b;
@@ -36,7 +37,7 @@ body {
   font-size: 1rem;
   line-height: 1.5;
   color: var(--text-light);
-  background: var(--dark-blue);
+  background: var(--ultra-dark-blue);
 }
 
 img, svg { max-width: 100%; height: auto; }

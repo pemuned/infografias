@@ -1,5 +1,5 @@
 /* Infographic 1 — fluid layout: sizes in % of the container and cqw for text. */
-.page { background: #e9ecf3; color: var(--text); }
+.page { background: var(--ultra-dark-blue); color: var(--text); }
 
 .actions {
   display: flex;
