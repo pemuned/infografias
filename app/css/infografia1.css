@@ -6,11 +6,11 @@
   flex-wrap: wrap;
   gap: 0.75rem;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   padding: 1rem;
   background: var(--dark-blue);
 }
-.actions a.volver { color: #fff; margin-inline-end: auto; }
+.actions .back { margin-inline-end: auto; }
 
 .infographic {
   container-type: inline-size;
