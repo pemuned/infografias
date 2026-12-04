@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../../../css/infographic.css">
   <link rel="stylesheet" href="../../../css/infografia1.css">
   <script src="../../../js/accessibility.js" defer></script>
+  <script src="../../../js/download-menu.js" defer></script>
 </head>
 
 <body class="page">
@@ -20,8 +21,13 @@
 
   <nav class="actions no-print" aria-label="Opciones de la infografía">
     <a class="btn btn--secondary btn--back back" href="../../../../index.html">Todas las infografías</a>
-    <a class="btn" href="../png/infografia1.png" download>Descargar PNG</a>
-    <a class="btn" href="../pdf/infografia1.pdf" download>Descargar PDF</a>
+    <details class="download">
+      <summary class="btn">Descargar</summary>
+      <ul class="download__menu">
+        <li><a href="../png/infografia1.png" download>Como imagen PNG</a></li>
+        <li><a href="../pdf/infografia1.pdf" download>Como documento PDF</a></li>
+      </ul>
+    </details>
   </nav>
 
   <main id="infographic" class="infographic">

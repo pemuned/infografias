@@ -18,6 +18,80 @@
   margin-inline-end: auto;
 }
 
+.download {
+  position: relative;
+}
+
+.download summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.download summary::-webkit-details-marker {
+  display: none;
+}
+
+.download summary::after {
+  content: "";
+  width: .5rem;
+  height: .5rem;
+  margin-top: -.25rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+
+.download[open] summary::after {
+  margin-top: .25rem;
+  rotate: 225deg;
+}
+
+.download__menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + .5rem);
+  z-index: 10;
+  min-width: 100%;
+  margin: 0;
+  padding: .5rem;
+  list-style: none;
+  white-space: nowrap;
+  background: var(--dark-blue);
+  border: 2px solid var(--yellow);
+  border-radius: 1rem;
+}
+
+.download__menu a {
+  display: block;
+  padding: .6rem 1rem;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: .6rem;
+}
+
+.download__menu a:hover,
+.download__menu a:focus-visible {
+  color: var(--dark-blue);
+  background: var(--yellow);
+}
+
+@media (max-width: 560px) {
+  .actions {
+    justify-content: center;
+  }
+
+  .actions .back {
+    margin-inline-end: 0;
+  }
+
+  .download__menu {
+    inset-inline-end: auto;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+  }
+}
+
 .infographic {
   container-type: inline-size;
   position: relative;

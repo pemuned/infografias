@@ -292,6 +292,17 @@ body.a11y-high-contrast .actions {
   background: #000;
 }
 
+body.a11y-high-contrast .download__menu {
+  background: #000;
+  border-color: #fff;
+}
+
+body.a11y-high-contrast .download__menu a:hover,
+body.a11y-high-contrast .download__menu a:focus-visible {
+  color: #000;
+  background: #fff;
+}
+
 body.a11y-high-contrast .infographic {
   background: #000;
 }
