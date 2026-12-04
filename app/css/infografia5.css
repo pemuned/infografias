@@ -1,0 +1,135 @@
+/* Infographic 5 — specific layout (shared rules live in infographic.css). */
+.hero {
+  position: relative;
+  aspect-ratio: 1200 / 740;
+}
+.hero .title {
+  position: absolute;
+  top: 2.5%; left: 10%;
+  width: 62%;
+  rotate: -1.5deg;
+  padding: 3%;
+}
+.hero .title small { font-size: clamp(1.1rem, 4.4cqw, 2.5rem); font-weight: 700; }
+.hero .title strong { font-size: clamp(1.1rem, 4.4cqw, 2.5rem); }
+.hero .logo { top: 5%; }
+
+.question {
+  position: absolute;
+  top: 33%; left: 6.7%;
+  margin: 0;
+  color: var(--yellow);
+  font-size: clamp(1.1rem, 3.7cqw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.intro {
+  position: absolute;
+  top: 44%; left: 7%;
+  width: 47%;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.1rem, 3.9cqw, 2.15rem);
+  line-height: 1.25;
+  font-weight: 300;
+}
+
+.hero__figure { top: 20%; left: 56%; width: 41%; }
+.figure__character { top: 2%; left: 0; width: 100%; }
+
+.paper { padding: 0 4% 3%; }
+
+.points {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto 1fr;
+  margin-top: -2%;
+}
+.point {
+  position: relative;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  justify-items: center;
+  text-align: center;
+  padding: 0 5%;
+  font-size: clamp(.9rem, 2.1cqw, 1.35rem);
+  line-height: 1.45;
+  font-weight: 300;
+}
+.point + .point::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 28%; bottom: 3%;
+  width: .6cqw;
+  min-width: 4px;
+  border-radius: 2px;
+  background: var(--yellow);
+}
+
+.point__tag {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 500 / 194;
+  margin: 0;
+  padding-left: 10%;
+  background: url("../img/general/cinta_subtitulo.png") center / 100% 100% no-repeat;
+  color: var(--blue);
+  text-align: center;
+  font-size: clamp(1rem, 2.6cqw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.point__check {
+  position: absolute;
+  left: -10%; top: 8%;
+  width: 22%;
+}
+
+.point__icon { align-self: center; height: 9.5cqw; width: auto; max-width: 70%; margin-top: 3cqw; }
+.point__icon--2 { height: 10cqw; }
+.point p { margin: 1.5cqw 0 0; align-self: start; }
+.point strong { font-weight: 700; }
+
+.verdict {
+  margin: 3% auto 0;
+  max-width: 75%;
+  text-align: center;
+  color: var(--blue);
+  font-size: clamp(1.1rem, 3.1cqw, 2rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+@media (max-width: 560px) {
+  .hero { aspect-ratio: auto; display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 1.25rem 1rem 0; }
+  .hero .title, .question, .intro, .hero .logo, .hero__figure { position: static; }
+  .hero .title { width: 100%; }
+  .hero .logo { width: 22%; order: -1; align-self: flex-end; margin-right: 1rem; }
+  .question { font-size: 1.5rem; }
+  .intro { width: auto; font-size: 1.3rem; }
+  .hero__figure { width: 75%; display: grid; justify-items: center; align-items: center; }
+  .figure__paper, .figure__character { grid-area: 1 / 1; position: static; width: 100%; }
+  .figure__paper { width: 115%; max-width: none; }
+  .paper { padding-top: 3rem; padding-bottom: 22%; }
+  .points { grid-template-columns: 1fr; grid-template-rows: none; gap: 2rem; margin-top: 0; }
+  .point { grid-row: auto; grid-template-rows: none; row-gap: 1rem; padding: 0 6%; font-size: 1rem; }
+  .point + .point::before { display: none; }
+  .point + .point { border-top: 4px solid var(--yellow); padding-top: 2rem; }
+  .point__tag { max-width: 18rem; font-size: 1.3rem; }
+  .point__icon, .point__icon--2 { height: 5rem; margin-top: 0; }
+  .point p { margin: 0; }
+  .verdict { max-width: none; margin-top: 2rem; font-size: 1.2rem; }
+}
+
+@media (prefers-contrast: more) {
+  .point, .intro { font-weight: 500; }
+}
+@media (forced-colors: active) {
+  .point + .point::before { background: CanvasText; }
+}
