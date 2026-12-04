@@ -3,16 +3,20 @@
   margin: 0 auto;
   padding: 2rem 1rem 4rem;
 }
+
 .cover h1 {
   font-size: clamp(1.75rem, 5vw, 2.75rem);
   line-height: 1.15;
   margin: 0 0 .5rem;
   color: var(--yellow);
 }
-.cover > p {
+
+.cover>p {
   max-width: 40rem;
   margin: 0 0 2rem;
+  font-size: 1.3em;
 }
+
 .card-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, max(16rem, calc((100% - 3rem) / 3))), 1fr));
@@ -21,6 +25,7 @@
   margin: 0;
   padding: 0;
 }
+
 .card {
   display: flex;
   flex-direction: column;
@@ -31,23 +36,27 @@
   overflow: hidden;
   border: 2px solid #fff;
 }
+
 .card img {
   width: 100%;
   height: auto;
   aspect-ratio: 500 / 324;
   object-fit: cover;
 }
-.card > div {
+
+.card>div {
   display: flex;
   flex-direction: column;
   gap: .75rem;
   padding: 1rem;
   flex: 1;
 }
+
 .card h2 {
   margin: 0;
   font-size: 1.15rem;
 }
+
 .card .btn {
   margin-top: auto;
   justify-content: center;
@@ -55,15 +64,18 @@
   border-color: var(--blue);
   color: #fff;
 }
+
 .card .btn:hover {
   background: var(--dark-blue);
   border-color: var(--dark-blue);
 }
+
 .card .links {
   display: flex;
   gap: .5rem;
   flex-wrap: wrap;
 }
+
 .card .links a {
   display: inline-flex;
   align-items: center;
@@ -77,6 +89,7 @@
   border: 2px solid var(--blue);
   border-radius: 999px;
 }
+
 .card .links a::before {
   content: "";
   width: 1.1em;
@@ -85,10 +98,12 @@
   -webkit-mask: url("../img/general/download.svg") center / contain no-repeat;
   mask: url("../img/general/download.svg") center / contain no-repeat;
 }
+
 .card .links a:hover {
   color: #fff;
   background: var(--blue);
 }
+
 .card .soon {
   margin: auto 0 0;
   font-weight: 700;
