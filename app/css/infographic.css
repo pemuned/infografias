@@ -1,5 +1,8 @@
 /* Shared infographic layout — fluid: sizes in % of the container and cqw for text. */
-.page { background: var(--ultra-dark-blue); color: var(--text); }
+.page {
+  background: var(--ultra-dark-blue);
+  color: var(--text);
+}
 
 .actions {
   display: flex;
@@ -10,7 +13,10 @@
   padding: 1rem;
   background: var(--dark-blue);
 }
-.actions .back { margin-inline-end: auto; }
+
+.actions .back {
+  margin-inline-end: auto;
+}
 
 .infographic {
   container-type: inline-size;
@@ -23,13 +29,29 @@
   isolation: isolate;
 }
 
-.deco { position: absolute; pointer-events: none; z-index: -1; }
-.deco--left { left: -3%; top: 3%; width: 20%; }
-.deco--right { right: 0%; bottom: 1%; width: 17%; opacity: .9; }
+.deco {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.deco--left {
+  left: -3%;
+  top: 3%;
+  width: 20%;
+}
+
+.deco--right {
+  right: 0%;
+  bottom: 1%;
+  width: 17%;
+  opacity: .9;
+}
 
 .logo {
   position: absolute;
-  top: 3.5%; right: 5%;
+  top: 3.5%;
+  right: 5%;
   width: 8.5%;
 }
 
@@ -44,12 +66,14 @@
   padding-bottom: 2%;
   rotate: -3deg;
 }
+
 .title small {
   display: block;
   font-size: clamp(.9rem, 3.4cqw, 2rem);
   font-weight: 600;
   letter-spacing: .01em;
 }
+
 .title strong {
   display: block;
   font-size: clamp(1rem, 4.2cqw, 2.4rem);
@@ -65,19 +89,23 @@
   background: var(--paper);
   color: var(--text);
 }
+
 .paper::before,
 .paper::after {
   content: "";
   position: absolute;
-  left: -100px; right: 0;
+  left: -100px;
+  right: 0;
   pointer-events: none;
   width: 130%;
 }
+
 .paper::before {
   bottom: 100%;
   aspect-ratio: 2000 / 198;
   background: url("../img/general/papel_borde_arriba.png") center / 100% 100% no-repeat;
 }
+
 .paper::after {
   top: 100%;
   aspect-ratio: 2000 / 213;
@@ -94,7 +122,12 @@
   padding: 0 5% 2%;
   z-index: 2;
 }
-.seal { margin-top: -4%; }
+
+.seal {
+  margin-top: -4%;
+  width: 90%;
+}
+
 .slogan {
   margin: 0;
   text-align: center;
@@ -103,10 +136,27 @@
   font-weight: 800;
   line-height: 1.1;
   color: var(--yellow);
+  top: 30px;
 }
-.slogan span { display: block; font-size: clamp(.9rem, 2.7cqw, 1.5rem); font-weight: 600; }
-.slogan b { display: block; font-size: clamp(1.25rem, 5cqw, 2.3rem); line-height: 1.5; }
-.slogan em { display: block; font-style: normal; color: #fff; font-size: clamp(1.25rem, 5cqw, 2.8rem); }
+
+.slogan span {
+  display: block;
+  font-size: clamp(.9rem, 2.7cqw, 1.5rem);
+  font-weight: 600;
+}
+
+.slogan b {
+  display: block;
+  font-size: clamp(1.25rem, 5cqw, 2.3rem);
+  line-height: 1.5;
+}
+
+.slogan em {
+  display: block;
+  font-style: normal;
+  color: #fff;
+  font-size: clamp(1.25rem, 5cqw, 2.8rem);
+}
 
 .note {
   margin: 0;
@@ -116,11 +166,24 @@
 }
 
 @media (max-width: 560px) {
-  .closing { grid-template-columns: 1fr; text-align: center; }
-  .seal { width: 55%; margin: 0 auto; }
-  .slogan { transform: none; }
+  .closing {
+    grid-template-columns: 1fr;
+    text-align: center;
+    top: -60px;
+  }
+
+  .seal {
+    width: 55%;
+    margin: 0 auto;
+  }
+
+  .slogan {
+    transform: none;
+  }
 }
 
 @media (forced-colors: active) {
-  .title { forced-color-adjust: none; }
+  .title {
+    forced-color-adjust: none;
+  }
 }
