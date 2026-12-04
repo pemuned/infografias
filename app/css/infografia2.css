@@ -1,0 +1,142 @@
+/* Infographic 2 — specific layout (shared rules live in infographic.css). */
+.hero {
+  position: relative;
+  aspect-ratio: 1200 / 640;
+}
+.hero .title {
+  position: absolute;
+  top: 2.5%; left: 3.3%;
+  width: 69%;
+}
+.hero .logo { top: 4%; }
+
+.intro {
+  position: absolute;
+  top: 42%; left: 6%;
+  width: 50%;
+  margin: 0;
+  font-size: clamp(1.1rem, 3.9cqw, 2.4rem);
+  line-height: 1.3;
+  font-weight: 400;
+}
+.intro strong { color: var(--yellow); font-weight: 700; display: block; }
+
+.hero__character {
+  position: absolute;
+  top: 19%; left: 51%;
+  width: 50%;
+  z-index: 2;
+}
+
+.paper { padding-top: 5%; padding-bottom: 7%; }
+
+.steps {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto 1fr;
+  list-style: none;
+  margin: 0; padding: 0;
+}
+.step {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  justify-items: center;
+  text-align: center;
+  padding: 0 4%;
+  font-size: clamp(.95rem, 2.3cqw, 1.45rem);
+  line-height: 1.25;
+}
+.step:nth-child(2) { margin-top: -1%; }
+.step:nth-child(3) { margin-top: 4%; }
+
+/* Ribbon with number badge */
+.step__head {
+  position: relative;
+  width: 100%;
+  padding-left: 17%;
+}
+.step__title {
+  margin: 0;
+  padding: 4% 3% 4% 21%;
+  text-wrap: balance;
+  aspect-ratio: 500 / 194;
+  display: grid;
+  place-content: center;
+  background: url("../img/inf2/cinta_subtitul0.png") center / 100% 100% no-repeat;
+  color: var(--blue);
+  font-size: clamp(.8rem, 2.4cqw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  rotate: -6deg;
+}
+.step:nth-child(2) .step__title { rotate: 5deg; }
+.step:nth-child(3) .step__title { rotate: -5deg; }
+.step__number {
+  position: absolute;
+  left: 0; top: 50%;
+  translate: 0 -50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 27%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--yellow);
+  border: .5cqw solid #fff;
+  color: var(--blue);
+  font-size: clamp(1.5rem, 6.4cqw, 3.6rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.step__icon { align-self: center; margin-top: 6cqw; width: 12cqw; }
+.step:nth-child(2) .step__icon { width: 11cqw; }
+.step:nth-child(3) .step__icon { width: 10cqw; }
+.step p { margin: 2cqw 0 0; align-self: start; max-width: 30cqw; }
+.step strong { font-weight: 700; }
+
+/* Divider lines on the icon and text rows */
+.step__head { grid-row: 1; }
+.step__icon { grid-row: 2; }
+.step p { grid-row: 3; }
+.step > * { grid-column: 1; }
+.step + .step::before {
+  content: "";
+  grid-row: 2 / 4;
+  grid-column: 1;
+  justify-self: start;
+  width: .6cqw;
+  min-width: 4px;
+  margin-block: 2cqw 0;
+  border-radius: 2px;
+  background: var(--yellow);
+}
+
+/* Narrow screens: stack the hero and the steps */
+@media (max-width: 560px) {
+  .hero { aspect-ratio: auto; display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 1.25rem 1rem 0; }
+  .hero .title, .intro, .hero .logo, .hero__character { position: static; }
+  .hero .title { width: 100%; }
+  .hero .logo { width: 22%; order: -1; align-self: flex-end; margin-right: 1rem; }
+  .intro { width: auto; text-align: center; }
+  .hero__character { width: 80%; margin-bottom: -4rem; }
+  .paper { padding-top: 6rem; padding-bottom: 22%; }
+  .steps { grid-template-columns: 1fr; grid-template-rows: none; gap: 2rem; }
+  .step, .step:nth-child(n) { grid-row: auto; grid-template-rows: none; margin-top: 0; row-gap: 1rem; padding: 0 6%; }
+  .step__head { max-width: 22rem; }
+  .step__title { font-size: 1.15rem; }
+  .step + .step::before { display: none; }
+  .step + .step { border-top: 4px solid var(--yellow); padding-top: 2rem; }
+  .step__icon, .step:nth-child(n) .step__icon { width: 28%; margin-top: 0; }
+  .step p { max-width: none; }
+}
+
+@media (prefers-contrast: more) {
+  .step, .intro { font-weight: 500; }
+}
+@media (forced-colors: active) {
+  .step + .step::before { background: CanvasText; }
+}

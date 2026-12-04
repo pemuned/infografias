@@ -1,0 +1,126 @@
+/* Shared infographic layout — fluid: sizes in % of the container and cqw for text. */
+.page { background: var(--ultra-dark-blue); color: var(--text); }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 1rem;
+  background: var(--dark-blue);
+}
+.actions .back { margin-inline-end: auto; }
+
+.infographic {
+  container-type: inline-size;
+  position: relative;
+  max-width: 56.25rem;
+  margin: 0 auto;
+  background: var(--blue);
+  color: var(--text-light);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.deco { position: absolute; pointer-events: none; z-index: -1; }
+.deco--left { left: -3%; top: 3%; width: 20%; }
+.deco--right { right: 0%; bottom: 1%; width: 17%; opacity: .9; }
+
+.logo {
+  position: absolute;
+  top: 3.5%; right: 5%;
+  width: 8.5%;
+}
+
+.title {
+  aspect-ratio: 1000 / 204;
+  background: url("../img/general/cinta_titulo.png") center / 100% 100% no-repeat;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--blue);
+  line-height: 1;
+  padding-bottom: 2%;
+  rotate: -3deg;
+}
+.title small {
+  display: block;
+  font-size: clamp(.9rem, 3.4cqw, 2rem);
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+.title strong {
+  display: block;
+  font-size: clamp(1rem, 4.2cqw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+
+/* Paper block with torn edges */
+.paper {
+  position: relative;
+  z-index: 1;
+  padding: 3% 4% 4%;
+  background: var(--paper);
+  color: var(--text);
+}
+.paper::before,
+.paper::after {
+  content: "";
+  position: absolute;
+  left: -100px; right: 0;
+  pointer-events: none;
+  width: 130%;
+}
+.paper::before {
+  bottom: 100%;
+  aspect-ratio: 2000 / 198;
+  background: url("../img/general/papel_borde_arriba.png") center / 100% 100% no-repeat;
+}
+.paper::after {
+  top: 100%;
+  aspect-ratio: 2000 / 213;
+  background: url("../img/general/papel_borde_abajo.png") center / 100% 100% no-repeat;
+}
+
+/* Closing */
+.closing {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  align-items: center;
+  gap: 2%;
+  padding: 0 5% 2%;
+  z-index: 2;
+}
+.seal { margin-top: -4%; }
+.slogan {
+  margin: 0;
+  text-align: center;
+  transform: rotate(-4deg);
+  position: relative;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--yellow);
+}
+.slogan span { display: block; font-size: clamp(.9rem, 2.7cqw, 1.5rem); font-weight: 600; }
+.slogan b { display: block; font-size: clamp(1.25rem, 5cqw, 2.3rem); line-height: 1.5; }
+.slogan em { display: block; font-style: normal; color: #fff; font-size: clamp(1.25rem, 5cqw, 2.8rem); }
+
+.note {
+  margin: 0;
+  padding: 1% 3% 2%;
+  font-size: clamp(.75rem, 1.5cqw, .7rem);
+  font-weight: 300;
+}
+
+@media (max-width: 560px) {
+  .closing { grid-template-columns: 1fr; text-align: center; }
+  .seal { width: 55%; margin: 0 auto; }
+  .slogan { transform: none; }
+}
+
+@media (forced-colors: active) {
+  .title { forced-color-adjust: none; }
+}
