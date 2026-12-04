@@ -69,7 +69,7 @@
   aspect-ratio: 500 / 194;
   display: grid;
   place-content: center;
-  background: url("../img/inf2/cinta_subtitul0.png") center / 100% 100% no-repeat;
+  background: url("../img/general/cinta_subtitulo.png") center / 100% 100% no-repeat;
   color: var(--blue);
   font-size: clamp(.8rem, 2.4cqw, 1.5rem);
   font-weight: 700;
