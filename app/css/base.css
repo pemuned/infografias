@@ -124,6 +124,20 @@ svg {
   background: #fff;
 }
 
+.btn--back::before {
+  content: "";
+  width: 1.1em;
+  height: 1.1em;
+  background: currentColor;
+  -webkit-mask: url("../img/icons/arrow-back.svg") center / contain no-repeat;
+  mask: url("../img/icons/arrow-back.svg") center / contain no-repeat;
+  transition: transform var(--transition-speed) ease;
+}
+
+.btn--back:hover::before {
+  transform: translateX(-0.2rem);
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto !important;
