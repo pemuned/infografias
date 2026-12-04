@@ -86,7 +86,7 @@
 .point strong { font-weight: 700; }
 
 .exception {
-  margin: 5% auto;
+  margin: 5% auto 0%;
   text-align: center;
   font-size: clamp(.9rem, 2cqw, 1.3rem);
   line-height: 1.3;
