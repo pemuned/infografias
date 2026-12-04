@@ -1,0 +1,73 @@
+.cover {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+.cover h1 {
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  line-height: 1.15;
+  margin: 0 0 .5rem;
+  color: var(--yellow);
+}
+.cover > p {
+  max-width: 40rem;
+  margin: 0 0 2rem;
+}
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  color: #1b1b1b;
+  border-radius: .75rem;
+  overflow: hidden;
+}
+.card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 264 / 350;
+}
+.card div {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  padding: 1rem;
+  flex: 1;
+}
+.card h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.card .btn {
+  margin-top: auto;
+  justify-content: center;
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.card .btn:hover {
+  background: var(--dark-blue);
+  border-color: var(--dark-blue);
+}
+.card .links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: .9rem;
+}
+.card .links a {
+  color: var(--blue);
+}
+.card .soon {
+  margin: auto 0 0;
+  font-weight: 700;
+  color: #444;
+}
